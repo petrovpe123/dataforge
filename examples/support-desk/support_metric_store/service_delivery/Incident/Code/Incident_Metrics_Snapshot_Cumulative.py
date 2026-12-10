@@ -19,10 +19,16 @@ METRICS = {
     "total_incident_resolve_count": "closed_at",
 }
 
-STATEMENTS = []
+STATEMENTS = ["BEGIN TRANSACTION"]
 
 for grain, keys in GRAIN_KEYS.items():
     key_list = ", ".join(keys)
+    STATEMENTS.append(
+        f"""
+DELETE FROM {TARGET_CATALOG}.Incident_{grain}_Metrics_Snapshot_Cumulative
+WHERE SNAPSHOT_DATE = DATE '{SNAPSHOT_DATE}'
+"""
+    )
     for metric, event_column in METRICS.items():
         STATEMENTS.append(
             f"""
@@ -41,3 +47,5 @@ WHERE is_deleted = false
 GROUP BY {key_list}
 """
         )
+
+STATEMENTS.append("COMMIT")
