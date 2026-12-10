@@ -15,6 +15,7 @@ support_metric_store/
       Schema/                  # table DDL, one file per grain and cadence
       Schema/Alter/            # column additions to existing tables
       README.md                # metric inventory and development history
+    Incident/                  # same layout, transactional snapshot replacement
 ```
 
 ## Key numbers
@@ -27,6 +28,11 @@ support_metric_store/
 | Cadences | 2 (Daily, Cumulative) |
 | Tables per entity | 6 |
 | Zones | 2 (`zone1`, `zone2`) |
+
+Incident provides opened and resolved counts at every grain and cadence.
+Its pipelines replace one snapshot date transactionally, so reruns do not
+duplicate metrics. See [Incident](service_delivery/Incident/README.md) for
+definitions and the regression-test command.
 
 ## Conventions
 

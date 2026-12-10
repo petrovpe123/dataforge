@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `checks` name. It runs the drift, contract, example, and leak-scan jobs, not
   only the package-drift check its old filename described.
 
+### Fixed
+
+- The support-desk Incident pipelines replace each requested snapshot in one
+  transaction instead of appending duplicate rows on reruns. Regression tests
+  cover retries, empty recomputation, date isolation and rollback.
+
 ## [0.1.0] - 2026-09-28
 
 First public release. Four skills carry the whole pattern.
